@@ -24,6 +24,30 @@
           "value": "两项断言刻画了测地线中点永久式随矩阵阶数奇偶性而呈现的行为，并给出奇数阶带符号指数衰减的首个修正项。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest included odd dimension is n = 1 and the smallest included even dimension is n = 2. The empty dimension and parameters t = 0 or t = 1 lie outside the stated midpoint obligations.",
+        "correspondence": {
+          "conclusion": "A single real C ≥ 0 bounds the complex modulus of the odd normalized error by C/n² for all positive odd n. The midpoint permanent equals complex zero for every positive even n.",
+          "correspondence": "Fin n indexes the n rows and columns from zero. The explicit exponentials and signed scale match the displayed formulas. Eventual big-O extends to all positive odd n by enlarging C over the finite omitted dimensions.",
+          "definitions": "Use the complex circulant in §4.1 equation (2), with column index minus row index plus t in the denominator phase, and use the ordinary unsigned permanent and complex modulus.",
+          "hypotheses": "Both clauses fix the real parameter t at one half and assume a positive natural dimension. The first restricts to odd dimensions and the second to even dimensions.",
+          "reviewer": "site-review-xQ6F3kSBQUBgn0Iy917OMLxuOpmMVzGx77ovgn6ny9c",
+          "scope": "The target combines Open Problem 2 with its Observation 5(ii) companion. The limiting rate as a function of t is posed separately in §8.2 and Open Problem 3.",
+          "source_statement": "Igor Rivin's arXiv:2602.10141v3, §8.4 Open Problem 2 on p. 19, asks for the signed odd-dimensional midpoint asymptotic. Observation 5(i) on p. 8 specifies odd dimensions, and 5(ii) reports exact vanishing in even dimensions."
+        },
+        "dependencies": "The frozen statement uses Mathlib complex exponentiation, the matrix permanent and the complex norm. The separate proof uses the fixed upstream permanent product and its midpoint estimates.",
+        "domains": "The dimensions are positive natural numbers. The matrix indices lie in Fin n, the midpoint parameter and remainder constant are real, and the entries, scale and permanent are complex.",
+        "evidence": {
+          "audit_sha256": "701c9cfbe0d74352d0d353eae09e32fb1c9dd70a0f691a40845ed720399e3dc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8c22fe7e602ba1d1c51e8bb52efe39e76e76958b16e688973430bfb485dea7b"
+        },
+        "nonvacuity": "Both parity classes have infinitely many admissible dimensions. For every positive n the midpoint matrix denominators are nonzero because the half-integer phase-offset divided by n is never an integer. The odd signed scale is also nonzero since exp(−n) is positive.",
+        "preparer": "site-publication-20136aa7dc97edb00fa685dc020344f90f875977",
+        "reviewer": "site-review-xQ6F3kSBQUBgn0Iy917OMLxuOpmMVzGx77ovgn6ny9c",
+        "source_sha256": "b76a5edbce28ffd48e3eeddfa62b2f0ebd072685c6b55551145300fbf8642c45",
+        "target_digest": "0132d3abe2ba3f9840a8deed27bc391b1e6c5987178516f0c39dd9c5d7218354"
+      },
       "source": {
         "authors": [
           "Igor Rivin"
@@ -34,7 +58,7 @@
         "revision": "20136aa7dc97edb00fa685dc020344f90f875977",
         "sha256": "b76a5edbce28ffd48e3eeddfa62b2f0ebd072685c6b55551145300fbf8642c45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0132d3abe2ba3f9840a8deed27bc391b1e6c5987178516f0c39dd9c5d7218354"
     }
   }

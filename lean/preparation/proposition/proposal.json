@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge1$ be an integer. Let $C_n$ be the cyclic permutation matrix with $(C_n)_{ij}=\\delta_{i,j+1\\pmod n}$. Use the circulant in equation (2) for the geodesic from $I$ to $C_n$. For $0<t<1$ its complex entries are\n\n$$\n\\gamma_n(t)_{j\\ell}\n=\\frac{e^{2\\pi i t}-1}{n\\bigl(e^{2\\pi i(\\ell-j+t)/n}-1\\bigr)},\n\\qquad j,\\ell\\in\\{0,\\ldots,n-1\\}.\n$$",
+      "id": "cycle-matrix",
+      "lean_fragment": "noncomputable def RivinCycleGeodesic.gamma (n : ℕ) (t : ℝ) : Matrix (Fin n) (Fin n) ℂ := fun j l =>\n  (Complex.exp ((2 * Real.pi * t : ℝ) * Complex.I) - 1) /\n    ((n : ℂ) * (Complex.exp (((2 * Real.pi * ((l : ℝ) - (j : ℝ) + t)) / n : ℝ) *\n      Complex.I) - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $i$ in the exponential denotes the imaginary unit. The parameter is fixed at $t=1/2$. The permanent is $\\operatorname{perm}(A)=\\sum_{\\sigma\\in S_n}\\prod_{j=0}^{n-1} A_{j,\\sigma(j)}$, and $|\\cdot|$ denotes the complex modulus.",
+      "id": "midpoint-permanent",
+      "lean_fragment": "(RivinCycleGeodesic.gamma n (1 / 2)).permanent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{perm}(\\gamma_n(1/2))\n=(-1)^{(n-1)/2}\\,2e^{-n}\\left(1+\\frac{1}{3n}+O(n^{-2})\\right).",
+      "id": "signed-leading-term",
+      "lean_fragment": "noncomputable def RivinCycleGeodesic.midpointScale (n : ℕ) : ℂ :=\n  (-1 : ℂ) ^ ((n - 1) / 2) * 2 * (Real.exp (-(n : ℝ)) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target states the remainder as a uniform bound. There is a single real constant $C\\ge0$ such that for every positive odd integer $n$,\n\n$$\n\\left|\\frac{\\operatorname{perm}(\\gamma_n(1/2))}{(-1)^{(n-1)/2}\\,2e^{-n}}\n-1-\\frac{1}{3n}\\right|\\le \\frac{C}{n^2}.\n$$",
+      "id": "odd-remainder",
+      "lean_fragment": "  (∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 1 ≤ n → Odd n →\n    ‖(RivinCycleGeodesic.gamma n (1 / 2)).permanent /\n        RivinCycleGeodesic.midpointScale n - 1 - (1 / (3 * (n : ℂ)))‖ ≤\n      C / (n : ℝ) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also prove the companion assertion in Observation 5(ii). For every positive even integer $n$, $\\operatorname{perm}(\\gamma_n(1/2))=0$.",
+      "id": "even-vanishing",
+      "lean_fragment": "  (∀ n : ℕ, 1 ≤ n → Even n → (RivinCycleGeodesic.gamma n (1 / 2)).permanent = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-20136aa7dc97edb00fa685dc020344f90f875977",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target uses the entries in equation (2) and states the odd asymptotic with a single real bound on the normalized remainder. It also records the exact even-dimensional identity in Observation 5(ii).",
+      "credit": "Igor Rivin gives the matrix, reports both parity cases and poses the odd expansion as Open Problem 2. The fixed TrureTuring proof derives both cases from the cycle specialization of Han's generalized Scott identity, using the Gaudin identity recorded by Faribault and Schuricht.",
+      "motivation": "The cycle-geodesic midpoint permanent vanishes in positive even dimensions and has signed exponential decay in odd dimensions. Rivin's Open Problem 2 asks for the odd-dimensional expansion through the first correction.",
+      "statement": "Prove the signed midpoint asymptotic in Open Problem 2 as $n\\to\\infty$ through odd integers.\n\n$$\n\\operatorname{perm}(\\gamma_n(1/2))\n=(-1)^{(n-1)/2}\\,2e^{-n}\\left(1+\\frac{1}{3n}+O(n^{-2})\\right).\n$$\n\nThe Lean target states the remainder as a uniform bound. There is a single real constant $C\\ge0$ such that for every positive odd integer $n$,\n\n$$\n\\left|\\frac{\\operatorname{perm}(\\gamma_n(1/2))}{(-1)^{(n-1)/2}\\,2e^{-n}}\n-1-\\frac{1}{3n}\\right|\\le \\frac{C}{n^2}.\n$$\n\nAlso prove the companion assertion in Observation 5(ii). For every positive even integer $n$, $\\operatorname{perm}(\\gamma_n(1/2))=0$.",
+      "title": "Rivin’s Open Problem 2 on the permanent at the cycle-geodesic midpoint"
+    },
+    "zh": {
+      "contribution": "Lean 按公式 (2) 定义矩阵，用同一个实常数表述奇数阶的归一化余项界，并陈述观察 5(ii) 的偶数阶精确零值。",
+      "credit": "Igor Rivin 给出矩阵、报告中点的奇偶两种情形，并把奇数阶渐近式列为开放问题 2。固定的 TrureTuring 证明采用 Han 广义 Scott 恒等式的循环矩阵特例，所用 Gaudin 恒等式见 Faribault 与 Schuricht。",
+      "motivation": "循环置换测地线的中点永久式在正偶数阶为零，在奇数阶带符号地指数衰减。Rivin 的开放问题 2 要求证明奇数阶展开及其首个修正项。",
+      "statement": "证明开放问题 2 的带符号中点渐近式，其中 $n\\to\\infty$ 沿奇数取值。\n\n$$\n\\operatorname{perm}(\\gamma_n(1/2))\n=(-1)^{(n-1)/2}\\,2e^{-n}\\left(1+\\frac{1}{3n}+O(n^{-2})\\right).\n$$\n\nLean 目标用统一的上界表述余项。证明存在同一个实常数 $C\\ge0$，使得对每个正奇数 $n$，均有\n\n$$\n\\left|\\frac{\\operatorname{perm}(\\gamma_n(1/2))}{(-1)^{(n-1)/2}\\,2e^{-n}}\n-1-\\frac{1}{3n}\\right|\\le \\frac{C}{n^2}.\n$$\n\n再证明观察 5(ii) 的偶数阶断言。对每个正偶数 $n$，都有 $\\operatorname{perm}(\\gamma_n(1/2))=0$。",
+      "title": "Rivin 关于循环置换测地线中点永久式的开放问题 2"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-084148-BAE6-RivinCycleGeodesicMidpointPermanent",
+  "review_scope": {
+    "boundary_cases": "The smallest included odd dimension is n = 1 and the smallest included even dimension is n = 2. The empty dimension and parameters t = 0 or t = 1 lie outside the stated midpoint obligations.",
+    "correspondence": {
+      "conclusion": "A single real C ≥ 0 bounds the complex modulus of the odd normalized error by C/n² for all positive odd n. The midpoint permanent equals complex zero for every positive even n.",
+      "correspondence": "Fin n indexes the n rows and columns from zero. The explicit exponentials and signed scale match the displayed formulas. Eventual big-O extends to all positive odd n by enlarging C over the finite omitted dimensions.",
+      "definitions": "Use the complex circulant in §4.1 equation (2), with column index minus row index plus t in the denominator phase, and use the ordinary unsigned permanent and complex modulus.",
+      "hypotheses": "Both clauses fix the real parameter t at one half and assume a positive natural dimension. The first restricts to odd dimensions and the second to even dimensions.",
+      "reviewer": "site-review-xQ6F3kSBQUBgn0Iy917OMLxuOpmMVzGx77ovgn6ny9c",
+      "scope": "The target combines Open Problem 2 with its Observation 5(ii) companion. The limiting rate as a function of t is posed separately in §8.2 and Open Problem 3.",
+      "source_statement": "Igor Rivin's arXiv:2602.10141v3, §8.4 Open Problem 2 on p. 19, asks for the signed odd-dimensional midpoint asymptotic. Observation 5(i) on p. 8 specifies odd dimensions, and 5(ii) reports exact vanishing in even dimensions."
+    },
+    "dependencies": "The frozen statement uses Mathlib complex exponentiation, the matrix permanent and the complex norm. The separate proof uses the fixed upstream permanent product and its midpoint estimates.",
+    "domains": "The dimensions are positive natural numbers. The matrix indices lie in Fin n, the midpoint parameter and remainder constant are real, and the entries, scale and permanent are complex.",
+    "nonvacuity": "Both parity classes have infinitely many admissible dimensions. For every positive n the midpoint matrix denominators are nonzero because the half-integer phase-offset divided by n is never an integer. The odd signed scale is also nonzero since exp(−n) is positive.",
+    "preparer": "site-publication-20136aa7dc97edb00fa685dc020344f90f875977",
+    "reviewer": "site-review-xQ6F3kSBQUBgn0Iy917OMLxuOpmMVzGx77ovgn6ny9c",
+    "source_sha256": "b76a5edbce28ffd48e3eeddfa62b2f0ebd072685c6b55551145300fbf8642c45",
+    "target_digest": "0132d3abe2ba3f9840a8deed27bc391b1e6c5987178516f0c39dd9c5d7218354"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Igor Rivin"
+    ],
+    "locator": "arXiv:2602.10141v3, §8.4 Open Problem 2 (p. 19), §4.1 equation (2) (p. 7), and Observation 5(i)–(ii) (pp. 7–8, formulas on p. 8).",
+    "path": "README.md",
+    "prior_credit": "Igor Rivin posed the odd-dimensional asymptotic and reported the even-dimensional vanishing in Observation 5 and the midpoint computations in Table 2. The underlying finite product is a specialization of Guo-Niu Han’s generalized Scott identity (2000). The related Cauchy-permanent determinant identity is recorded by Alexandre Faribault and Dirk Schuricht (2012, §3).",
+    "revision": "20136aa7dc97edb00fa685dc020344f90f875977",
+    "sha256": "b76a5edbce28ffd48e3eeddfa62b2f0ebd072685c6b55551145300fbf8642c45"
+  },
+  "source_digest": "b76a5edbce28ffd48e3eeddfa62b2f0ebd072685c6b55551145300fbf8642c45",
+  "sources": {
+    "README.md": {
+      "sha256": "b76a5edbce28ffd48e3eeddfa62b2f0ebd072685c6b55551145300fbf8642c45"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.LinearAlgebra.Matrix.Permanent\n\n\n/-- Rivin's cycle-geodesic matrix from equation (2) at an interior parameter. -/\nnoncomputable def RivinCycleGeodesic.gamma (n : ℕ) (t : ℝ) : Matrix (Fin n) (Fin n) ℂ := fun j l =>\n  (Complex.exp ((2 * Real.pi * t : ℝ) * Complex.I) - 1) /\n    ((n : ℂ) * (Complex.exp (((2 * Real.pi * ((l : ℝ) - (j : ℝ) + t)) / n : ℝ) *\n      Complex.I) - 1))\n\n/-- The signed leading term on positive odd dimensions. -/\nnoncomputable def RivinCycleGeodesic.midpointScale (n : ℕ) : ℂ :=\n  (-1 : ℂ) ^ ((n - 1) / 2) * 2 * (Real.exp (-(n : ℝ)) : ℂ)\n\n/-- Open Problem 2 and the even-dimensional assertion of Observation 5. -/\nnoncomputable def wishpool_target_prop : Prop :=\n  (∃ C : ℝ, 0 ≤ C ∧ ∀ n : ℕ, 1 ≤ n → Odd n →\n    ‖(RivinCycleGeodesic.gamma n (1 / 2)).permanent /\n        RivinCycleGeodesic.midpointScale n - 1 - (1 / (3 * (n : ℂ)))‖ ≤\n      C / (n : ℝ) ^ 2) ∧\n  (∀ n : ℕ, 1 ≤ n → Even n → (RivinCycleGeodesic.gamma n (1 / 2)).permanent = 0)\n",
+    "state": "preparing",
+    "target_digest": "0132d3abe2ba3f9840a8deed27bc391b1e6c5987178516f0c39dd9c5d7218354"
+  },
+  "target_id": "proposition"
+}
